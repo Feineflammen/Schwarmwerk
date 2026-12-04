@@ -1,0 +1,297 @@
+SCHWARMWERK 1.7.0 • Windows x64
+
+Neu in 1.7.0
+- Presets: neun Werksklänge von Orgel über Fläche und Streicher bis Zupf,
+  Klavier und Glocken, dazu eigene Presets speichern und laden.
+- Decay und Sustain: Töne können ausklingen wie gezupft oder angeschlagen.
+- Filter-Hüllkurve mit eigenem Decay sowie „Anschlag → Cutoff“.
+- Attack reicht jetzt bis 5 s, Release bis 8 s, mit feineren Schritten bei
+  kurzen Zeiten. Ältere Projekte werden beim Laden umgerechnet und klingen
+  unverändert.
+- Neue Aufteilung in drei Spalten: Instrument links, die vier Gruppen in der
+  Mitte, „Hüllkurve & Filter“ rechts. Die LED-Matrix und die MIDI-Anzeige
+  stehen links unter „Instrument“.
+- In der DAW heißt die Wellenform jetzt „Sägezahn“ statt „Saegezahn“.
+- Als Hersteller steht in der Plug-in-Liste der DAW jetzt „Feine Flammen“.
+
+Neu in 1.6.0
+- Eine neue Note bekommt sofort alle ihre Oszillatoren. Bisher bekam sie,
+  solange die vorige Note noch ausklang, nur einen Teil. Der Rest kam erst
+  nach dem Ausklang hinzu, mit neuen Startphasen. Das klang wie ein versetzter
+  Doppelton und war im LED-Feld als springende Hälfte zu sehen.
+- Muss eine gehaltene Note Oszillatoren abgeben oder bekommt sie welche dazu,
+  werden diese weich aus- bzw. eingeblendet. Die Lautstärke bleibt gleich.
+- Im LED-Feld steht die neueste Note immer vorn.
+- Beim Spielen wird dafür mehr gerechnet, siehe „Rechnerlast“.
+
+Neu in 1.5.1
+- Dieselbe Taste erneut angeschlagen, solange sie noch klingt, startet keine
+  zweite Stimme mehr, sondern schlägt die vorhandene neu an. Das beseitigt
+  versetzte Doppeltöne beim schnellen Nachspielen und in Hosts, die eine
+  Note doppelt schicken.
+- Die MIDI-Anzeige meldet „Note … doppelt erhalten“, wenn der Host für eine
+  gehaltene Taste ein zweites Note-On schickt.
+
+Neu in 1.5.0
+- Pitchbend auf „Sweep“ reicht vom Reglerstand bis ganz Dur und ganz Moll.
+- Der Sweep-Regler zeigt, was gerade klingt, auch Rad und Gleitzeit.
+- MIDI-Learn und neue CC-Zuweisungen wirken in jeder DAW sofort, ohne Neuladen.
+- CC 120 und CC 123 (Alle Noten aus) beenden hängende Noten.
+- Der Menüpunkt „Pitchbend-Rad → Sweep“ ist entfallen; dafür gibt es den
+  Umschalter in der Pitchbend-Zeile.
+
+Neu in 1.4.1
+- Die Regler folgen dem Keyboard wieder sichtbar (Fehler aus 1.4.0).
+- MIDI-Anzeige unter der LED-Matrix: zeigt, was wirklich ankommt.
+- Das Pitchbend-Rad lässt sich auf „Dur / Grundton / Moll“ lernen.
+- Im CC-Menü der Sweep-Zeile gibt es „Pitchbend-Rad → Sweep“.
+
+Neu in 1.4.0
+- Das Pitchbend-Rad kann wahlweise den Dur/Grundton/Moll-Sweep spielen.
+- Die Regler zeichnen beim Bewegen keine Bruchstücke mehr.
+- Parameternamen mit Umlauten erscheinen in der DAW korrekt.
+
+Neu in 1.3.0
+- Pitchbend mit einstellbarem Bereich (0–24 Halbtöne, ab Werk 2).
+- Sustain-Pedal (CC 64).
+- Robuster in DAWs, die Audio- und Notenbus nicht ausdrücklich einschalten.
+
+Dieses Paket enthält nur den Quellcode. Die fertige Schwarmwerk.vst3 entsteht
+beim Bauen (siehe „Quellcode und eigener Build“ unten).
+
+Installation
+1. Das Plug-in bauen.
+2. Den ganzen Ordner build\Release\Schwarmwerk.vst3 nach C:\Program Files\Common Files\VST3 kopieren.
+3. In der 64-Bit-DAW die Plug-ins neu einlesen und Schwarmwerk als Instrument
+   auf einer MIDI-Spur laden. Dein Keyboard als Eingang wählen und bei Bedarf
+   das Monitoring der Spur einschalten.
+
+Erster Klang
+Halte ein C und bewege das Modulationsrad. Ganz unten entsteht C-Dur,
+bei CC-Wert 64 der Grundton und ganz oben C-Moll. Dazwischen gleitet jede
+beteiligte Stimme in ihrer Tonhöhe. „Grundton“ setzt den Sweep in die Mitte.
+Mit Akkordweite 0 hörst du den Dreiklang in enger Lage. Größere Werte verteilen
+die Stimmen zusätzlich über Oktaven. „Neues Feld“ ändert die Verteilung.
+Die Feldnummer lässt sich speichern und wieder aufrufen.
+
+Presets
+„Presets“ oben öffnet die Liste der Werksklänge:
+  Schwarm (Grundeinstellung)  der Ausgangsklang
+  Mixtur-Orgel        jede Taste spielt einen Dur-Akkord über eine Oktave,
+                      wie das Mixtur-Register einer Pfeifenorgel
+  Zugriegel-Orgel     vier Sinus-Register (16', 8', 4', 2 2/3') wie eine
+                      Zugriegelorgel, Sweep in der Mitte
+  Fläche              breite, langsam einsetzende Sägezahn-Fläche
+  Streicher           Ensemble aus verstimmten Sägezähnen
+  Zupf                kurzer, heller Anschlag, der schnell dunkel wird
+  Klavier             weicher, elektrisch klingender Klavierton; je fester
+                      der Anschlag, desto heller
+  Glocken             ausklingende Sinus-Obertöne
+  Großer Schwarm      viele Oszillatoren über drei Oktaven, langsames Gleiten
+Die Werksklänge sind etwa gleich laut abgestimmt.
+Ein Preset stellt den Klang ein. Wie du spielst, bleibt: Pitchbend-Bereich und
+-Ziel, die Aftertouch-Einstellungen und alle CC-Zuweisungen ändern sich nicht.
+Das Modulationsrad steuert ab Werk weiter den Sweep. Bei den Presets mit Sweep
+in der Mitte bewegt es sie also Richtung Dur oder Moll.
+
+Eigene Presets
+„Presets“ → „Klang speichern …“ legt den aktuellen Klang als Datei ab, ab Werk
+in Dokumente\Schwarmwerk\Presets. Alles in diesem Ordner erscheint unter
+„Presets“ → „Eigene Presets“. „Ordner öffnen“ zeigt ihn im Explorer, dort kannst
+du Presets umbenennen, löschen oder weitergeben. „Preset-Datei laden …“ öffnet
+eine Datei aus einem anderen Ordner. Die Dateien (.swpreset) sind kleine
+Textdateien und bleiben in späteren Versionen ladbar.
+
+Hüllkurve & Filter (rechte Spalte)
+Attack     Einschwingzeit, 1 ms bis 5 s.
+Decay      Zeit, in der der Ton nach dem Attack auf den Sustain-Pegel fällt.
+Sustain    Pegel, solange die Taste gehalten wird. Bei 100 % (ab Werk) wirkt
+           Decay nicht. Bei 0 % klingt der Ton auch bei gehaltener Taste aus,
+           wie gezupft oder angeschlagen, und gibt danach seine Stimme frei.
+Release    Ausklingzeit nach dem Loslassen, 10 ms bis 8 s.
+Cutoff     Grenzfrequenz des Tiefpassfilters. Ganz rechts steht „Offen“.
+Resonanz   Betont die Frequenzen am Cutoff.
+Filter-Hüllkurve   Verschiebt den Cutoff beim Anschlag um bis zu 6 Oktaven nach
+           oben (oder bis zu 4 nach unten). Von dort kehrt er in der
+           Filter-Decay-Zeit zum eingestellten Cutoff zurück. So klingt ein Ton
+           hell an und wird dann weicher.
+Filter-Decay   Wie schnell die Filter-Hüllkurve abklingt.
+Anschlag → Cutoff  Voll angeschlagene Noten spielen mit dem eingestellten Cutoff,
+           leiser angeschlagene um bis zu 4 Oktaven dunkler.
+Filter-Hüllkurve, Anschlag und Aftertouch wirken zusammen und auch dann, wenn
+Cutoff auf „Offen“ steht.
+
+Sweep-Gleitzeit
+Die Sweep-Gleitzeit gilt für das Modulationsrad, Mausbewegungen und Automation.
+0 ms folgt direkt. Mit 500 ms erreicht eine gehaltene Note nach einem Sprung
+in etwa einer halben Sekunde ihr neues Ziel. Der Bereich reicht bis 2000 ms.
+Über „Zuweisen“ kannst du alle Regler per MIDI-CC spielen.
+
+Die vier Gruppen
+Über „Gruppe 1“ bis „Gruppe 4“ erreichst du Wellenform, Tune (Halbtöne),
+Detune (Cent), Wanderung (Cent), Tempo (Hz), Pegel und Stereobreite. Für den reinen
+Grundton in der Mitte Tune, Detune und Wanderung auf null stellen.
+Pegel 0 schaltet die gewählte Gruppe stumm. Hüllkurve und Filter gelten für
+alle Gruppen gemeinsam. Bei 0 % Stereobreite sitzt die Gruppe in der Mitte,
+bei 100 % hörst du die bisherige Verteilung und bei 200 % die größte Breite.
+
+Pitchbend
+Pitchbend hat keine CC-Nummer. Es ist ein eigener MIDI-Befehl und wirkt auf
+allen 16 MIDI-Kanälen. In VST3 bekommt ein Plug-in kein rohes MIDI. Die DAW
+muss das Rad an das Plug-in weiterreichen. Kommt es an, zeigt die MIDI-Anzeige
+links unter der LED-Matrix „MIDI: Pitchbend +0.42 · Kanal 1“. Bleibt sie beim Bewegen des
+Rads stumm, gibt die DAW das Rad nicht weiter.
+Das Pitchbend-Rad verstimmt alle Noten des jeweiligen MIDI-Kanals gemeinsam,
+auch ausklingende. „Pitchbend“ in der Spalte Instrument legt fest, wie weit das Rad
+in jede Richtung reicht: 0 bis 24 Halbtöne, ab Werk 2. Bei 0 ist das Rad aus.
+In der Mittelstellung steht der Ton exakt auf seiner Sollhöhe.
+
+Pitchbend auf den Sweep legen
+Neben „Pitchbend“ sitzt ein Umschalter. Steht er auf „Sweep“, spielt das Rad
+statt der Tonhöhe den Akkord-Sweep: ganz nach unten Dur, Mitte Grundton,
+ganz nach oben Moll. Weil das Rad in die Mitte zurückfedert, kehrt der Klang
+beim Loslassen zum Grundton zurück. Der Pitchbend-Bereich ist dann ausgegraut.
+Das Rad geht immer vom Stand des Sweep-Reglers aus: Ganz nach unten ergibt
+immer Dur 100 %, ganz nach oben immer Moll 100 %, in Ruhe gilt der Regler.
+Steht der Regler auf Dur 100 % (Modulationsrad ganz unten), führt das Rad
+nach oben über den Grundton bis Moll 100 %; halb hoch ist dann der Grundton.
+Die Sweep-Gleitzeit gilt auch für das Rad.
+Im Sweep-Regler zeigt der blaue Balken mit dem hohlen Kästchen, was gerade
+klingt, einschließlich Rad und Gleitzeit. Der volle Knopf bleibt die Stellung
+des Reglers. Die Prozentanzeige rechts zeigt ebenfalls den klingenden Wert.
+Statt mit dem Umschalter geht das auch so: „Zuweisen“, dann in der Zeile
+„Dur / Grundton / Moll“ auf „CC …“ und „MIDI lernen“ wählen und das
+Pitchbend-Rad bewegen.
+Das Modulationsrad steuert den Sweep weiterhin mit. Wenn nur das Rad wirken
+soll, entferne unter „Zuweisen“ die Zuweisung von CC 1.
+
+Gleiche Taste erneut
+Schlägst du eine Taste an, die noch klingt (gehalten, mit Pedal oder im
+Ausklang), wird ihre Stimme neu angeschlagen. Die Oszillatoren laufen weiter,
+die Hüllkurve steigt vom aktuellen Pegel wieder an. So entsteht kein
+versetzter Doppelton und die Oszillatoren werden nicht auf zwei Stimmen
+aufgeteilt. Andere Tasten und andere MIDI-Kanäle bekommen eigene Stimmen.
+Zeigt die MIDI-Anzeige „Note … doppelt erhalten“, schickt der Host jede Note
+zweimal, zum Beispiel über Live-Eingang und Spur gleichzeitig. Schwarmwerk
+gleicht das aus. Andere Instrumente in derselben DAW hören dann aber
+womöglich ebenfalls doppelt.
+
+Sustain-Pedal
+Bei gedrücktem Pedal (CC 64 ab Wert 64) klingen losgelassene Tasten weiter,
+bis du das Pedal hebst. Eine gehaltene Taste erneut anzuschlagen, schlägt ihre
+Stimme neu an. So füllt wiederholtes Spielen nicht die 16 Stimmen. Das Pedal wirkt pro MIDI-Kanal.
+Weist du CC 64 über „Zuweisen“ einem Parameter zu, steuert das Pedal diesen
+Parameter und hält keine Noten mehr. Entferne die Zuweisung, um das wieder
+zu ändern.
+
+Aftertouch
+Halte eine Note und drücke die Taste tiefer. Ab Werk fügt voller Druck 8 Cent
+Wanderung hinzu. Die Oszillatoren und ihre LEDs folgen dieser Bewegung. Beim
+Loslassen des Drucks kehrt die Wanderung zu ihrem eingestellten Wert zurück.
+Die Druckmodulation wird mit einer Zeitkonstante von 20 ms geglättet.
+
+Unter „Zuweisen“ findest du unten „Aftertouch“. Klicke auf die Zieltaste, um
+zwischen Wanderung und Cutoff zu wechseln. „Stärke“ stellt den Umfang bei
+vollem Druck ein: 0–40 Cent für Wanderung oder 0–4 Oktaven für Cutoff.
+Beide Stärken werden getrennt gespeichert. Der Startwert für Cutoff ist
+2 Oktaven. Stelle zum Ausprobieren den Grund-Cutoff auf 500 Hz: Voller Druck
+hebt ihn dann auf 2000 Hz an. Bei „Offen“ ist der Filter überbrückt.
+Mit Stärke 0 setzt der Tastendruck für das gewählte Ziel aus.
+
+Channel-Aftertouch wirkt auf die gehaltenen Noten des jeweiligen MIDI-Kanals.
+Poly-Aftertouch wirkt auf die einzelne Taste, auch beim Filter. Sendet das
+Keyboard beide Druckarten, zählt pro Note der höhere Wert. Das Modulationsrad
+bleibt separat spielbar. Keyboard und DAW müssen den Tastendruck weitergeben.
+
+Oszillatormatrix
+16 Zeilen mit je 64 LEDs zeigen bis zu 1024 Oszillatoren. Von oben nach unten
+gehören je vier Zeilen zu einer Gruppe. Alle LEDs leuchten im selben Blau.
+Anschlagstärke, Hüllkurve und Gruppenpegel bestimmen die Grundhelligkeit.
+Jede LED pulsiert nach der Abweichung ihres Oszillators von dessen Sollton im
+aktuellen Akkordfeld. Detune und Wanderung wirken zusammen. Mehr Abweichung
+erhöht den Helligkeitskontrast. Das Tempo folgt der Frequenzdifferenz und wird
+für die Anzeige auf unter vier Zyklen pro Sekunde verdichtet. Bei null Detune
+und null Wanderung bleibt ein gehaltener Ton ruhig. Freie und stumme LEDs sind
+dunkel. Bei Akkorden verteilt sich das Budget auf die gehaltenen Noten.
+Die neueste Note beginnt links oben in ihrer Gruppe. Ausklingende Noten folgen
+dahinter und verlöschen dort.
+Das sichtbare Fenster fragt die Anzeige bis zu 25-mal pro Sekunde ab.
+
+Logo im Windows-Rahmen
+Das mitgelieferte Symbol ist als Windows-Icon eingebettet. In einem separaten
+Plug-in-Fenster mit Windows-Titelleiste setzt Schwarmwerk das Symbol oben links.
+Bei angedockter Ansicht oder einer von der DAW selbst gezeichneten Titelleiste
+bestimmt der Host das angezeigte Symbol.
+
+Projekte aus 1.0.x bis 1.6.x
+Die bisherigen Parameter-IDs und MIDI-Zuweisungen werden übernommen. Die neuen
+Parameter starten mit offenem Filter, 0 ms Gleitzeit, 100 % Stereobreite und
+einem Pitchbend-Bereich von 2 Halbtönen auf Ziel „Tonhöhe“. Sustain steht auf
+100 %, Filter-Hüllkurve und „Anschlag → Cutoff“ stehen auf 0. Attack und Release
+werden auf die neue Skala umgerechnet. Alte Projekte klingen damit wie bisher.
+Ein mit 1.7.0 gespeichertes Projekt lässt sich in älteren Versionen nicht mehr
+öffnen.
+
+MIDI
+CC 1 (Modulationsrad) steuert ab Werk den Sweep, CC 64 das Sustain-Pedal.
+Pitchbend und Aftertouch sind fest verdrahtet. Schalte oben „Zuweisen“ ein.
+Klicke neben dem gewünschten
+Parameter auf „CC …“ oder die aktuelle CC-Nummer, wähle „MIDI lernen“ und
+bewege den Hardware-Regler. Alternativ wähle direkt seine CC-Nummer.
+Beispiel: Gruppe 2 öffnen, beim Detune auf „CC …“ klicken, „MIDI lernen“
+wählen und das Modulationsrad bewegen. CC 1 steuert danach Detune in Gruppe 2.
+Über dasselbe Menü kannst du eine Zuweisung entfernen oder ändern.
+Lernen und Zuweisen funktionieren in jeder DAW, die Controller an VST3-Plug-ins
+weitergibt. Was ankommt, zeigt die MIDI-Anzeige, zum Beispiel „MIDI: CC 74 = 87“.
+Eine neue Zuweisung wirkt sofort, ohne das Plug-in neu zu laden.
+Hast du in der DAW selbst („MIDI zuweisen“ o. ä.) einen Controller auf einen
+Schwarmwerk-Regler gelegt, gilt diese DAW-Zuweisung zusätzlich. Entferne sie,
+wenn sie mit der Zuweisung im Plug-in kollidiert.
+Drücke „Zuweisen“ erneut, um die CC-Felder auszublenden. Die vorhandenen
+Zuweisungen bleiben beim Spielen aktiv. Ein wartender Lernvorgang endet.
+Die Zuweisung gilt auf allen 16 MIDI-Kanälen. MIDI-Learn setzt die entsprechende
+Unterstützung der DAW voraus. Bei eingeschränkter VST3-MIDI-Unterstützung
+kannst du die offengelegten Plug-in-Parameter über die DAW fernsteuern.
+Die Klangparameter und CC-Zuweisungen lassen sich mit dem DAW-Projekt speichern.
+
+Rechnerlast
+Der Startwert ist 128. Der Regler „Oszillatoren“ bietet 16, 32, 64, 128,
+256, 512 und 1024. Das Budget teilen sich alle gehaltenen Noten einer
+Instanz (auch die vom Pedal gehaltenen). Ausklingende Noten behalten ihre
+Oszillatoren, damit eine neue Note nicht verkleinert startet. Zusammen dürfen
+sie höchstens ein weiteres Budget belegen, für wenige Millisekunden beim
+Loslassen auch zwei. Beim zügigen Spielen rechnet Schwarmwerk dadurch etwa
+doppelt so viel wie bei einer gehaltenen Note. Bei 1024 Oszillatoren war das
+im Test rund ein Drittel eines Prozessorkerns. Bis zu 16 Noten sind polyphon.
+Wenn dein Audiotreiber Aussetzer meldet, reduziere zuerst das Budget.
+
+Technik
+Eigene Synthese und Win32-Oberfläche, Steinberg-VST-3.8.0-Schnittstellen
+(Tag v3.8.0_build_66). Keine zusätzlichen Audio- oder GUI-Frameworks.
+Die C-Laufzeit ist fest eingebaut, die Windows-Datei braucht nur die
+Windows-Systembibliotheken. Die Lizenztexte liegen in
+Schwarmwerk.vst3\Contents\Resources\Licenses.
+VST ist eine Marke der Steinberg Media Technologies GmbH. Schwarmwerk ist kein
+Produkt von Steinberg.
+SDK-Lizenzinformationen: https://steinbergmedia.github.io/vst3_dev_portal/pages/VST%2B3%2BLicensing/Index.html
+
+Quellcode und eigener Build
+Der Ordner source enthält den C++17-Code und die verwendeten SDK-Header.
+Mit Visual Studio 2022 (Desktopentwicklung mit C++) und CMake ab 3.20
+im entpackten Hauptordner ausführen:
+  cmake -S source -B build -G "Visual Studio 17 2022" -A x64
+  cmake --build build --config Release
+Ausgabe: build\Release\Schwarmwerk.vst3
+Mit LLVM-MinGW für x86-64 lässt sich Schwarmwerk ebenfalls bauen.
+
+Lizenz und Entstehung
+Schwarmwerk ist freie Software unter der GNU General Public License, Version 3
+(https://www.gnu.org/licenses/gpl-3.0.de.html). Jeder darf es kostenlos
+benutzen, weitergeben und verändern. Wer eine veränderte Fassung weitergibt,
+muss sie ebenfalls unter der GPLv3 und mit Quellcode weitergeben. Der
+vollständige Lizenztext steht in der Datei LICENSE.
+Idee, Vorgaben und Tests kommen von Feine Flammen. Alle Klänge entstehen per
+Synthese, es stecken keine Aufnahmen darin.
+Schwarmwerk ist ein Hobbyprojekt ohne Gewähr. Es enthält Schnittstellen aus dem
+Steinberg VST 3 SDK (MIT-Lizenz).
+Impressum: https://feineflammen.de/impressum/

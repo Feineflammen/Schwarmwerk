@@ -1,0 +1,16 @@
+# Build output, created by CMake
+build/
+out/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# Editor and IDE files
+.vs/
+.vscode/
+*.user
+
+# Release archives belong under GitHub Releases, not in the repository
+*.zip
