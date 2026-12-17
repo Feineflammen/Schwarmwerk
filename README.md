@@ -16,7 +16,7 @@ Die ausführliche Anleitung steht in [LIESMICH.txt](LIESMICH.txt).
 
 ## Installation
 
-1. Unter [Releases](../../releases) die ZIP-Datei laden und entpacken.
+1. Unter [Releases](../../releases/latest) die Datei `Schwarmwerk-Windows-x64.zip` laden und entpacken.
 2. Den ganzen Ordner `Schwarmwerk.vst3` nach `C:\Program Files\Common Files\VST3` kopieren.
 3. In der 64-Bit-DAW die Plug-ins neu einlesen und Schwarmwerk als Instrument auf einer MIDI-Spur laden.
 

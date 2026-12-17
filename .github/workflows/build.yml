@@ -1,0 +1,83 @@
+name: Build
+
+# Baut Schwarmwerk.vst3 für Windows x64 mit Visual Studio 2022.
+# - Bei jedem Push und Pull Request: Build prüfen, ZIP als Artefakt ablegen.
+# - Von Hand unter Actions → Build → „Run workflow“ mit Haken bei „release“:
+#   zusätzlich ein GitHub-Release v<Version> mit der ZIP-Datei anlegen.
+#   Die Version kommt aus project(... VERSION x.y.z) in source/CMakeLists.txt.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Release mit der ZIP-Datei anlegen"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version lesen
+        id: version
+        shell: pwsh
+        run: |
+          $m = Select-String -Path source/CMakeLists.txt -Pattern 'project\(Schwarmwerk VERSION ([0-9.]+)'
+          if (-not $m) { throw "Version nicht gefunden" }
+          $v = $m.Matches[0].Groups[1].Value
+          "version=$v" >> $env:GITHUB_OUTPUT
+          Write-Host "Schwarmwerk $v"
+
+      - name: Konfigurieren
+        run: cmake -S source -B build -G "Visual Studio 17 2022" -A x64
+
+      - name: Bauen
+        run: cmake --build build --config Release
+
+      - name: ZIP packen
+        id: zip
+        shell: pwsh
+        run: |
+          $dll = "build/Release/Schwarmwerk.vst3/Contents/x86_64-win/Schwarmwerk.vst3"
+          if (-not (Test-Path $dll)) { throw "Plug-in fehlt: $dll" }
+          New-Item -ItemType Directory dist/Schwarmwerk | Out-Null
+          Copy-Item -Recurse build/Release/Schwarmwerk.vst3 dist/Schwarmwerk/
+          Copy-Item LIESMICH.txt dist/Schwarmwerk/
+          Copy-Item LICENSE dist/Schwarmwerk/LICENSE.txt
+          Compress-Archive -Path dist/Schwarmwerk/* -DestinationPath Schwarmwerk-Windows-x64.zip
+          $hash = (Get-FileHash Schwarmwerk-Windows-x64.zip -Algorithm SHA256).Hash
+          "sha256=$hash" >> $env:GITHUB_OUTPUT
+          Write-Host "SHA-256: $hash"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Schwarmwerk-${{ steps.version.outputs.version }}-Windows-x64
+          path: Schwarmwerk-Windows-x64.zip
+
+      - name: Release anlegen
+        if: github.event_name == 'workflow_dispatch' && inputs.release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = "${{ steps.version.outputs.version }}"
+          $notes = @"
+          Schwarmwerk $v als VST3-Plug-in für Windows 10 und 11 (64 Bit).
+
+          1. ZIP laden und entpacken.
+          2. Den ganzen Ordner ``Schwarmwerk.vst3`` nach ``C:\Program Files\Common Files\VST3`` kopieren.
+          3. In der DAW die Plug-ins neu einlesen.
+
+          Was neu ist, steht oben in LIESMICH.txt.
+
+          SHA-256 der ZIP-Datei: ``${{ steps.zip.outputs.sha256 }}``
+          "@
+          gh release create "v$v" Schwarmwerk-Windows-x64.zip --target "${{ github.sha }}" --title "Schwarmwerk $v" --notes $notes

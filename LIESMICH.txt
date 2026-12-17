@@ -56,12 +56,13 @@ Neu in 1.3.0
 - Sustain-Pedal (CC 64).
 - Robuster in DAWs, die Audio- und Notenbus nicht ausdrücklich einschalten.
 
-Dieses Paket enthält nur den Quellcode. Die fertige Schwarmwerk.vst3 entsteht
-beim Bauen (siehe „Quellcode und eigener Build“ unten).
+Das fertige Plug-in steht unter https://github.com/Feineflammen/Schwarmwerk/releases
+als ZIP-Datei bereit. Wer selbst bauen will, findet die Anleitung unten unter
+„Quellcode und eigener Build“.
 
 Installation
-1. Das Plug-in bauen.
-2. Den ganzen Ordner build\Release\Schwarmwerk.vst3 nach C:\Program Files\Common Files\VST3 kopieren.
+1. Die ZIP-Datei laden und entpacken (oder das Plug-in selbst bauen).
+2. Den ganzen Ordner Schwarmwerk.vst3 nach C:\Program Files\Common Files\VST3 kopieren.
 3. In der 64-Bit-DAW die Plug-ins neu einlesen und Schwarmwerk als Instrument
    auf einer MIDI-Spur laden. Dein Keyboard als Eingang wählen und bei Bedarf
    das Monitoring der Spur einschalten.
