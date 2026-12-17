@@ -12,6 +12,8 @@ Ein Synthesizer als VST3-Plug-in für Windows x64. Schwarmwerk lässt bis zu 102
 - MIDI-Learn für alle Regler, Sustain-Pedal, Channel- und Poly-Aftertouch
 - LED-Matrix, die jeden Oszillator zeigt, und eine MIDI-Anzeige
 
+![Oberfläche von Schwarmwerk](docs/oberflaeche.png)
+
 Die ausführliche Anleitung steht in [LIESMICH.txt](LIESMICH.txt).
 
 ## Installation
