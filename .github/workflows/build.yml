@@ -1,21 +1,17 @@
 name: Build
 
 # Baut Schwarmwerk.vst3 für Windows x64 mit Visual Studio 2022.
-# - Bei jedem Push und Pull Request: Build prüfen, ZIP als Artefakt ablegen.
-# - Von Hand unter Actions → Build → „Run workflow“ mit Haken bei „release“:
-#   zusätzlich ein GitHub-Release v<Version> mit der ZIP-Datei anlegen.
-#   Die Version kommt aus project(... VERSION x.y.z) in source/CMakeLists.txt.
+# - Bei jedem Pull Request: nur Build prüfen.
+# - Bei jedem Push auf main (und „Run workflow“): zusätzlich automatisch eine
+#   GitHub-Release v<Version>-build<Nummer> mit der ZIP-Datei. Die Build-Nummer macht
+#   den Tag eindeutig, auch wenn die Version nicht hochgezählt wurde.
+#   Die Version kommt aus project(Schwarmwerk VERSION x.y.z) in source/CMakeLists.txt.
 
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
-    inputs:
-      release:
-        description: "Release mit der ZIP-Datei anlegen"
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -61,9 +57,10 @@ jobs:
         with:
           name: Schwarmwerk-${{ steps.version.outputs.version }}-Windows-x64
           path: Schwarmwerk-Windows-x64.zip
+          retention-days: 1
 
-      - name: Release anlegen
-        if: github.event_name == 'workflow_dispatch' && inputs.release
+      - name: Release veröffentlichen
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -80,4 +77,4 @@ jobs:
 
           SHA-256 der ZIP-Datei: ``${{ steps.zip.outputs.sha256 }}``
           "@
-          gh release create "v$v" Schwarmwerk-Windows-x64.zip --target "${{ github.sha }}" --title "Schwarmwerk $v" --notes $notes
+          gh release create "v$v-build${{ github.run_number }}" Schwarmwerk-Windows-x64.zip --target "${{ github.sha }}" --latest --title "Schwarmwerk $v (Build ${{ github.run_number }})" --notes $notes
